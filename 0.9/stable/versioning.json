@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-11-10T11:51:23.531Z",
+  "buildTime": "2026-11-30T15:17:18.593Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.94",
     "types": "1.0.0-alpha.94"
@@ -638,7 +638,7 @@
       "id": "MangaFire",
       "name": "MangaFire",
       "description": "Extension that pulls content from mangafire.to.",
-      "version": "1.0.0-alpha.24",
+      "version": "1.0.0-alpha.25",
       "icon": "icon.png",
       "language": "multi",
       "contentRating": "SAFE",
