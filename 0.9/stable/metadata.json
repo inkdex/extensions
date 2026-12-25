@@ -173,206 +173,206 @@
   },
   "madara-extensions": {
     "AllPornComic": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "ArthurScan": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "CoffeeManga": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "DragonTea": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "GourmetScans": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "HiperDex": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "KunManga": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "LHTranslation": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "LekManga": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "LilyManga": {
-      "build_time": "2026-09-26T15:02:51.225Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MadaraDex": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "Manga3asq": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaDistrict": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaOrigines": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaReadOrg": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaScantrad": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaZin": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "ManhuaPlus": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "Manhuaus": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "ManhwaClub": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "ManhwaRaw": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "ManhwaTop": {
-      "build_time": "2026-08-09T10:31:57.735Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "SamuraiScan": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "SetsuScans": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "ToonGod": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "Toonily": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "UToon": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "WebtoonXYZ": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "YaoiScan": {
-      "build_time": "2026-07-07T12:20:18.511Z",
+      "build_time": "2026-12-25T23:31:42.328Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     }
   },
