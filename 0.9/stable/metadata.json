@@ -475,17 +475,17 @@
   },
   "tracker-extensions": {
     "AniList": {
-      "build_time": "2026-07-20T15:13:08.247Z",
+      "build_time": "2026-12-25T17:36:27.766Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaUpdates": {
-      "build_time": "2026-11-03T14:55:03.692Z",
+      "build_time": "2026-12-25T17:36:27.766Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     }
   }

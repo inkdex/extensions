@@ -1,8 +1,8 @@
 {
-  "buildTime": "2026-12-25T12:01:00.888Z",
+  "buildTime": "2026-12-25T17:37:00.930Z",
   "builtWith": {
-    "toolchain": "1.0.0-alpha.94",
-    "types": "1.0.0-alpha.94"
+    "toolchain": "1.0.0-alpha.95",
+    "types": "1.0.0-alpha.95"
   },
   "repository": {
     "name": "Inkdex Extensions (0.9)",
@@ -61,7 +61,7 @@
       "id": "AniList",
       "name": "AniList",
       "description": "Extension that integrates with anilist.co for tracking and collection management.",
-      "version": "1.0.0-alpha.19",
+      "version": "1.0.0-alpha.20",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
@@ -917,7 +917,7 @@
       "id": "MangaUpdates",
       "name": "MangaUpdates",
       "description": "Extension that integrates with mangaupdates.com for tracking and collection management.",
-      "version": "1.0.0-alpha.9",
+      "version": "1.0.0-alpha.10",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
