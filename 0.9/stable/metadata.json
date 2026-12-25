@@ -157,17 +157,17 @@
   },
   "liliana-extensions": {
     "MangaKoma": {
-      "build_time": "2026-05-31T11:04:43.631Z",
+      "build_time": "2026-12-25T19:59:51.523Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.87",
-        "types": "1.0.0-alpha.87"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "Raw1001": {
-      "build_time": "2026-05-31T11:04:43.631Z",
+      "build_time": "2026-12-25T19:59:51.523Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.87",
-        "types": "1.0.0-alpha.87"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     }
   },
