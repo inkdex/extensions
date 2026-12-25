@@ -459,17 +459,17 @@
   },
   "mangaworld-extensions": {
     "MangaWorld": {
-      "build_time": "2026-06-08T11:32:02.744Z",
+      "build_time": "2026-12-25T20:00:37.331Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.89",
-        "types": "1.0.0-alpha.89"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaWorldAdult": {
-      "build_time": "2026-06-08T11:32:02.744Z",
+      "build_time": "2026-12-25T20:00:37.331Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.89",
-        "types": "1.0.0-alpha.89"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     }
   },
