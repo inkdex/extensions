@@ -378,31 +378,31 @@
   },
   "mangabox-extensions": {
     "MangaBat": {
-      "build_time": "2026-06-16T12:25:31.942Z",
+      "build_time": "2026-12-25T23:31:36.914Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaKakalot": {
-      "build_time": "2026-06-16T12:25:31.942Z",
+      "build_time": "2026-12-25T23:31:36.914Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaNato": {
-      "build_time": "2026-06-16T12:25:31.942Z",
+      "build_time": "2026-12-25T23:31:36.914Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaNelo": {
-      "build_time": "2026-06-16T12:25:31.942Z",
+      "build_time": "2026-12-25T23:31:36.914Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     }
   },
