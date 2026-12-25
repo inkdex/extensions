@@ -36,10 +36,10 @@
       }
     },
     "MangaDemon": {
-      "build_time": "2026-06-13T15:59:36.706Z",
+      "build_time": "2026-12-25T17:39:19.306Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.91",
-        "types": "1.0.0-alpha.91"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaDex": {
@@ -113,10 +113,10 @@
       }
     },
     "PunkRecords": {
-      "build_time": "2026-05-31T12:44:50.721Z",
+      "build_time": "2026-12-25T17:39:19.306Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.87",
-        "types": "1.0.0-alpha.87"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "QiScans": {
