@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-25T23:32:44.635Z",
+  "buildTime": "2026-12-26T15:35:08.517Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -792,30 +792,6 @@
           "name": "Saw_6",
           "website": null,
           "github": null
-        }
-      ]
-    },
-    {
-      "id": "MangaOrigines",
-      "name": "MangaOrigines",
-      "description": "Extension that pulls content from mangas-origines.fr.",
-      "version": "1.0.0-alpha.15",
-      "icon": "icon.png",
-      "language": "fr",
-      "contentRating": "MATURE",
-      "badges": [],
-      "capabilities": [
-        1,
-        16,
-        4,
-        32,
-        64
-      ],
-      "developers": [
-        {
-          "name": "Inkdex",
-          "website": "https://inkdex.github.io",
-          "github": "https://github.com/inkdex"
         }
       ]
     },
