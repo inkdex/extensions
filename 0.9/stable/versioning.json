@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-26T15:35:08.517Z",
+  "buildTime": "2026-12-26T15:51:50.426Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -955,30 +955,6 @@
           "name": "Catta1997",
           "website": null,
           "github": "https://github.com/Catta1997"
-        }
-      ]
-    },
-    {
-      "id": "MangaZin",
-      "name": "MangaZin",
-      "description": "Extension that pulls content from mangazin.org.",
-      "version": "1.0.0-alpha.15",
-      "icon": "icon.png",
-      "language": "en",
-      "contentRating": "MATURE",
-      "badges": [],
-      "capabilities": [
-        1,
-        16,
-        4,
-        32,
-        64
-      ],
-      "developers": [
-        {
-          "name": "Inkdex",
-          "website": "https://inkdex.github.io",
-          "github": "https://github.com/inkdex"
         }
       ]
     },
