@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-26T16:08:27.294Z",
+  "buildTime": "2026-12-27T02:03:48.478Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -845,8 +845,8 @@
     {
       "id": "MangaScantrad",
       "name": "MangaScantrad",
-      "description": "Extension that pulls content from manga-scantrad.io.",
-      "version": "1.0.0-alpha.16",
+      "description": "Extension that pulls content from manga-scantrad.com.",
+      "version": "1.0.0-alpha.17",
       "icon": "icon.png",
       "language": "fr",
       "contentRating": "MATURE",
