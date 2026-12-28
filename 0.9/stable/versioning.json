@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-27T02:03:48.478Z",
+  "buildTime": "2026-12-28T16:06:25.949Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -372,7 +372,7 @@
       "id": "LNori",
       "name": "LNori",
       "description": "Extension that pulls content from LNori.",
-      "version": "1.0.0-alpha.2",
+      "version": "1.0.0-alpha.3",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",

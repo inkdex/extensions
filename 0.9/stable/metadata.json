@@ -29,10 +29,10 @@
       }
     },
     "LNori": {
-      "build_time": "2026-07-24T15:03:32.219Z",
+      "build_time": "2026-12-28T16:05:53.351Z",
       "built_with": {
-        "toolchain": "1.0.0-alpha.92",
-        "types": "1.0.0-alpha.92"
+        "toolchain": "1.0.0-alpha.95",
+        "types": "1.0.0-alpha.95"
       }
     },
     "MangaDemon": {
