@@ -30,16 +30,16 @@ involved, and we look forward to your contributions!
   * [Code Style](#code-style)
   * [Request Flow](#request-flow)
   * [Paperback Methods](#paperback-methods)
-  * [`pbconfig.ts`](#pbconfigts)
+  * [Extension Config](#extension-config)
   * [`main.ts`](#maints)
   * [`models.ts`](#modelsts)
   * [`network.ts`](#networkts)
   * [`parsers.ts`](#parsersts)
   * [`forms.ts`](#formsts)
   * [`utils.ts`](#utilsts)
+  * [State](#state)
   * [Errors](#errors)
   * [Cloudflare Bypass](#cloudflare-bypass)
-- [Generic Extension Requirements](#generic-extension-requirements)
 - [Documentation Contributions](#documentation-contributions)
 - [Support Contributions](#support-contributions)
 
@@ -73,9 +73,9 @@ Extensions are split across repositories. Pick the right one before you start:
 - **[Tracker extensions][tracker-extensions-repository]:** Services that track reading
   progress.
 
-All of them are based on the [template repository][template-repository]. To propose a change
-to the shared setup, open an issue or discussion in the
-[extension repository][extension-repository].
+All of them are based on the [template repository][template-repository], which is the source of
+truth for the shared setup, such as workflows and configuration files. Always change those there
+first. The other repositories are then synced with it.
 
 ## Development Workflow
 
@@ -108,14 +108,21 @@ to the shared setup, open an issue or discussion in the
   implementation, run `npm test` to test all of them.
 - Run `npm run serve` and try your changes in the Paperback app. The tests don't cover
   everything, such as forms and discover sections.
-- Methods that use `Application.executeInWebView` can't run in the tests and make them fail. Skip
-  them by setting them to `false` in the extension's test file, and test them in the app. The
-  other methods in the same group then need their arguments, such as a `sourceManga`:
+- The tests use the first result of an empty search. If that gives no results or an unusable
+  title, pass a search string in the extension's test file. Do not hardcode a title or chapter, as
+  those can disappear from the website:
 
   ```ts
   registerDefaultTests(suite, ExtWebsite, sourceInfo, {
-    chapterProviding: { getChapters: [sourceManga], getChapterDetails: false },
+    searchResultsProviding: { getSearchResults: [{ title: "one" }, undefined, undefined] },
   });
+  ```
+
+- Methods that use `Application.executeInWebView` can't run in the tests and make them fail. Skip
+  their group in the extension's test file, and test them in the app:
+
+  ```ts
+  registerDefaultTests(suite, ExtWebsite, sourceInfo, { chapterProviding: false });
   ```
 
 ### Dependencies
@@ -144,19 +151,38 @@ provides, and every new package has to be kept up to date and trusted.
 
 ### Usage and Attribution
 
-- Credit external code and assets, and only use them if their license is compatible with the
-  license of the repository.
-- You may use AI tools to write code, but you must understand, review, and be allowed to
-  license everything you submit. All communication, including pull requests and commit
-  messages, must be written by humans. The [AI Tool Use Policy][ai-tool-policy] has the
-  details.
+- Every file needs copyright and license information, following the
+  [REUSE specification][reuse-specification]. Add it to new code with the
+  [REUSE tool][reuse-tool]:
+
+  ```sh
+  reuse annotate --copyright "The Inkdex maintainers" --license AGPL-3.0-or-later FILE
+  ```
+
+- Files that can't or shouldn't have a header, such as JSON files, images, and generated files,
+  are listed in `REUSE.toml` instead. Run `reuse lint` to check if anything is missing.
+- Only use external code and assets if their license is compatible with the license of the
+  repository, and keep their original copyright and license.
+- Contributions made with the help of AI tools must follow the [AI Tool Use
+  Policy][ai-tool-policy].
 
 ## Extension Requirements
 
 These requirements apply to every extension. The [template repository][template-repository]
 shows how it all fits together.
 
+Where [generic extensions][generic-theme-repositories] differ, a section is split into
+**General Extensions** and **Generic Extensions**. Tracker extensions follow the requirements for
+general extensions.
+
 ### File Structure
+
+- Only use the files and directories shown below. A file, except for `pbconfig.ts` and `main.ts`,
+  may only become a directory with the same name when it is too large to navigate. Give the
+  files in it simple but clear names, such as `parsers/chapters.ts`.
+- Tests live in `src/tests`, not in the extension directory.
+
+#### General Extensions
 
 ```sh
 .
@@ -171,26 +197,50 @@ shows how it all fits together.
     └── icon.png
 ```
 
-- Do not add other files or directories. A file, except for `pbconfig.ts` and `main.ts`,
-  may only become a directory with the same name when it is too large to navigate. Give the
-  files in it simple but clear names, such as `parsers/chapters.ts`.
-- Tests live in `src/tests`, not in the extension directory.
+#### Generic Extensions
+
+```sh
+src
+├── generic          # The shared implementation
+│   ├── config.ts    # Instead of pbconfig.ts
+│   ├── main.ts
+│   └── ...          # The same files as a general extension
+└── ExtWebsite       # One directory per website
+    ├── pbconfig.ts
+    ├── main.ts
+    ├── ...          # Only files that differ, such as parsers.ts
+    └── static
+        └── icon.png
+```
+
+- Website directories only contain what differs from the shared implementation. Do not add
+  checks for specific websites to `src/generic`.
+- A website that needs mostly custom code belongs in the
+  [general extensions repository][general-extensions-repository].
 
 ### Code Style
 
 - Keep the code simple and easy to follow from top to bottom.
 - Do not split logic into many small functions. Only create a function when it is reused
   or listed in these requirements.
+
+#### General Extensions
+
 - Do not use classes, except where Paperback needs them: the extension, interceptors,
-  and forms. [Generic extensions](#generic-extension-requirements) also use them for their
-  shared code.
+  and forms.
+
+#### Generic Extensions
+
+- The shared extension, parser, interceptor, and forms are classes, so a website can extend them
+  and only override what differs. Other shared code may be a class for the same reason.
 
 ### Request Flow
 
 Every method that loads data follows the same three steps:
 
 1. The method in `main.ts` passes a request to `makeRequest`.
-2. `makeRequest` in `network.ts` sends it, throws if it failed, and returns the response body.
+2. `makeRequest` in `network.ts` sends it and returns the response body. If the request failed,
+   the interceptor throws an error.
 3. The method passes the body to a parser in `parsers.ts`, and builds its return value from the
    parsed content.
 
@@ -219,25 +269,40 @@ async getMangaDetails(mangaId: string): Promise<SourceManga> {
   don't rely on it.
 - **The last page** is determined from the response, such as a missing "next" button.
 
-### `pbconfig.ts`
+### Extension Config
 
-- **`name`:** Exactly the name used on the website.
+Alongside `main.ts`, the toolchain looks for a `pbconfig.ts` to detect extensions. This file defines
+the extension's config, such as its name, version, and capabilities.
+
+An extension follows the branding of its website. That applies to the name and icon, but also to
+the rest of the extension, such as the titles of discover sections and filters.
+
+- **`name`:** The website's name in PascalCase, without spaces or symbols:
+  `https://ext-website.com` becomes `ExtWebsite`. The directory and class use the same name.
 - **`description`:** `Extension that pulls content from <domain>.`
 - **`version`:** See [Versioning](#versioning).
-- **`icon`:** A square PNG, taken from the website whenever possible.
+- **`icon`:** The website's logo as a square PNG, taken from the website whenever possible.
 - **`language`:** An IETF language tag, such as `en` or `pt-BR`, or `multi` for multiple
   languages.
 - **`contentRating`:** The rating that fits the majority of the website's content.
 - **`capabilities`:** Only what the extension implements.
+- **`developers`:** The active maintainers of the extension. If you don't want to maintain it
+  yourself, use Inkdex instead:
 
-The directory and class names use the website's name in PascalCase, without spaces or
-symbols: `https://ext-website.com` becomes `ExtWebsite`. When websites share a name and
-only differ in their TLD, only one of them is supported. If a name collision can't be
-avoided, add the TLD in PascalCase: `ExtWebsiteCom`.
+  ```ts
+  developers: [
+    { name: "Inkdex", website: "https://inkdex.github.io", github: "https://github.com/inkdex" },
+  ],
+  ```
+
+When websites share a name and only differ in their TLD, only one of them is supported. If a
+name collision can't be avoided, add the TLD in PascalCase: `ExtWebsiteCom`.
+
+#### General Extensions
 
 ```ts
 export default {
-  name: "Ext Website",
+  name: "ExtWebsite",
   description: "Extension that pulls content from ext-website.com.",
   version: "1.0.0-alpha.1",
   icon: "icon.png",
@@ -249,10 +314,56 @@ export default {
 } satisfies ExtensionInfo;
 ```
 
+#### Generic Extensions
+
+- `generic/config.ts` contains `basePbConfig` with the values websites share, `BASE_VERSION`, and a
+  `customVersion` helper.
+- The `pbconfig.ts` of a website starts from `basePbConfig`. It always sets the `name` and
+  `description`, and otherwise only the values that differ.
+- **`version`:** Leave it out to use `BASE_VERSION`, or increase it with `customVersion` for changes
+  to a single website. Never hardcode it, so that bumping `BASE_VERSION` updates every extension.
+- **`developers`:** `config.ts` lists the active maintainers of the shared implementation. A website
+  with its own maintainers adds them to that list instead of replacing it.
+- Values with a type that is too narrow to be changed by a website need a cast, such as
+  `as SourceDeveloper[]`.
+
+```ts
+// generic/config.ts
+const BASE_VERSION = "1.0.0-alpha.1";
+
+export const basePbConfig = {
+  name: "",
+  description: "",
+  version: BASE_VERSION,
+  icon: "icon.png",
+  language: "en",
+  contentRating: ContentRating.EVERYONE as ContentRating,
+  capabilities: [SourceIntents.SEARCH_RESULT_PROVIDING, SourceIntents.CHAPTER_PROVIDING],
+  badges: [] as SourceBadge[],
+  developers: [
+    { name: "Inkdex", website: "https://inkdex.github.io", github: "https://github.com/inkdex" },
+  ] as SourceDeveloper[],
+} satisfies ExtensionInfo;
+
+// ExtWebsite/pbconfig.ts
+const pbConfig = basePbConfig;
+
+pbConfig.name = "ExtWebsite";
+pbConfig.description = "Extension that pulls content from ext-website.com.";
+pbConfig.version = customVersion({ increasePrerelease: 1 });
+pbConfig.contentRating = ContentRating.MATURE;
+pbConfig.developers = [
+  ...basePbConfig.developers,
+  { name: "Your Name", github: "https://github.com/your-name" },
+];
+
+export default pbConfig;
+```
+
 ### `main.ts`
 
 - Contains the extension class with the methods Paperback calls, and nothing else.
-- `initialise` registers the interceptors from `network.ts`.
+- `initialise` registers the rate limiter and interceptors from `network.ts`.
 - Methods only build the request, follow the [request flow](#request-flow), and build the
   return value. Parsing, response checks, and error handling do not belong here.
 - Values the method already knows, such as `mangaId`, `sourceManga`, and the current page, are
@@ -283,6 +394,66 @@ async getChapters(sourceManga: SourceManga): Promise<Chapter[]> {
 }
 ```
 
+#### General Extensions
+
+- The class implements `ExtensionImpl<typeof pbconfig>`, so TypeScript checks that it has the
+  methods for every capability in `pbconfig.ts`.
+
+```ts
+export class ExtWebsiteExtension implements ExtensionImpl<typeof pbconfig> {
+  async initialise(): Promise<void> {
+    mainRateLimiter.registerInterceptor();
+    mainInterceptor.registerInterceptor();
+  }
+
+  // The methods Paperback calls
+}
+
+export const ExtWebsite = new ExtWebsiteExtension();
+```
+
+#### Generic Extensions
+
+- The generic class implements `ExtensionImpl<typeof basePbConfig>`, so TypeScript checks that it
+  has the methods for every capability in `config.ts`.
+- The constructor of the generic class accepts at least a custom interceptor, rate limiter,
+  and parser. Each falls back to the shared one.
+- The class of a website extends the generic class. If the website adds capabilities, its class
+  also implements `ExtensionImpl<typeof pbconfig>`.
+
+```ts
+// generic/main.ts
+export abstract class GenericExtension implements ExtensionImpl<typeof basePbConfig> {
+  readonly domain: string;
+  readonly parser: GenericParser;
+  readonly rateLimiter: BasicRateLimiter;
+  readonly interceptor: PaperbackInterceptor;
+
+  constructor(params: GenericParams) {
+    this.domain = params.domain;
+    this.parser = params.parser ?? new GenericParser();
+    this.rateLimiter = params.rateLimiter ?? mainRateLimiter;
+    this.interceptor = params.interceptor ?? mainInterceptor;
+  }
+
+  async initialise(): Promise<void> {
+    this.rateLimiter.registerInterceptor();
+    this.interceptor.registerInterceptor();
+  }
+
+  // The methods Paperback calls
+}
+
+// ExtWebsite/main.ts
+export class ExtWebsiteExtension extends GenericExtension {
+  constructor() {
+    super({ domain: DOMAIN, parser: new ExtWebsiteParser() });
+  }
+}
+
+export const ExtWebsite = new ExtWebsiteExtension();
+```
+
 ### `models.ts`
 
 - Contains all types, interfaces, and constants, such as the domain, the shape of API
@@ -302,11 +473,17 @@ export type ParsedChapter = Omit<Chapter, "sourceManga">;
 ### `network.ts`
 
 - Contains the rate limiter, the interceptors, and `makeRequest`.
+- The rate limiter and every interceptor need a different ID, such as `"rateLimiter"` and
+  `"interceptor"`. Registering one replaces any other with the same ID.
 - `makeRequest` is the only function that sends requests. Do not add variants for HTML,
   JSON, or specific endpoints.
-- `makeRequest` checks whether the request succeeded, not what the response contains.
+- `makeRequest` only sends the request and decodes the response. If an API needs the same steps
+  for every call, such as GraphQL, it may also build the request and return the unwrapped data.
+- The interceptor adds the headers and cookies every request needs, and throws an error for
+  every failed request. That way it also covers images, which the app loads itself. If the
+  response explains what went wrong, such as an API error, add that to the error message.
+- The interceptor only checks whether the request succeeded, not what the response contains.
   That is up to the parser.
-- Headers and cookies needed by every request are added in an interceptor.
 - Requests are always rate limited. If the website doesn't publish a limit, start with one
   of these and adjust it when needed:
   - **Strict:** 1 request per second
@@ -314,26 +491,50 @@ export type ParsedChapter = Omit<Chapter, "sourceManga">;
   - **Loose:** 10 requests per second
 
 ```ts
-export const rateLimiter = new BasicRateLimiter("rateLimiter", {
+export const mainRateLimiter = new BasicRateLimiter("rateLimiter", {
   numberOfRequests: 3,
   bufferInterval: 1,
   ignoreImages: true,
 });
 
+class MainInterceptor extends PaperbackInterceptor {
+  override async interceptRequest(request: Request): Promise<Request> {
+    return {
+      ...request,
+      headers: {
+        ...request.headers,
+        referer: `${DOMAIN}/`,
+        "user-agent": await Application.getDefaultUserAgent(),
+      },
+    };
+  }
+
+  override async interceptResponse(
+    request: Request,
+    response: Response,
+    data: ArrayBuffer,
+  ): Promise<ArrayBuffer> {
+    // Only for websites that use Cloudflare, see Cloudflare Bypass
+    if (response.headers["cf-mitigated"] === "challenge") {
+      throw new CloudflareError({
+        url: request.url,
+        method: "GET",
+        headers: { "user-agent": await Application.getDefaultUserAgent() },
+      });
+    }
+
+    if (response.status < 200 || response.status >= 300) {
+      throw new Error(`Request to ${request.url} failed with status ${response.status}`);
+    }
+
+    return data;
+  }
+}
+
+export const mainInterceptor = new MainInterceptor("interceptor");
+
 export async function makeRequest(request: Request): Promise<string> {
-  const [response, buffer] = await Application.scheduleRequest(request);
-
-  if (response.headers["cf-mitigated"] === "challenge") {
-    throw new CloudflareError({
-      url: DOMAIN,
-      method: "GET",
-      headers: { "user-agent": await Application.getDefaultUserAgent() },
-    });
-  }
-  if (response.status < 200 || response.status >= 300) {
-    throw new Error(`Request to ${request.url} failed with status ${response.status}`);
-  }
-
+  const [, buffer] = await Application.scheduleRequest(request);
   return Application.arrayBufferToUTF8String(buffer);
 }
 ```
@@ -341,7 +542,7 @@ export async function makeRequest(request: Request): Promise<string> {
 ### `parsers.ts`
 
 - Contains one `parseX` function for each kind of response, such as `parseMangaDetails`
-  or `parseChapters`.
+  or `parseChapters`. In generic extensions, these are methods of the parser class.
 - A parser only takes the response body, reads it with `cheerio` or `JSON.parse`, and returns
   the content found in it. It doesn't need values like `mangaId`, except in the rare case that
   they change how the response has to be read.
@@ -369,9 +570,7 @@ export function parseMangaDetails(body: string): MangaInfo {
 
 ### `forms.ts`
 
-- Contains the settings and search forms, and a get and set function for each setting.
-- These functions keep the key, type, and default value of a setting in one place. Always use
-  them to read and save it, both in the form and in the rest of the extension.
+- Contains the settings and search forms, and the [get and set functions](#state) of each setting.
 
 ```ts
 export function getShowLockedChapters(): boolean {
@@ -409,10 +608,30 @@ export class SettingsForm extends Form {
 - Only use a WebView (`Application.executeInWebView`) when the website can't be supported with
   normal requests. It is slower and [can't be tested](#testing) automatically.
 
+### State
+
+- Write a get and a set function for every value that is saved. They keep its key, type, and
+  default value in one place, so always use them to read and save it:
+
+  ```ts
+  export function getCachedTags(): Tag[] {
+    return (Application.getState("cachedTags") as Tag[] | undefined) ?? [];
+  }
+
+  export function setCachedTags(tags: Tag[]): void {
+    Application.setState(tags, "cachedTags");
+  }
+  ```
+
+- Do not write generic helpers around `Application.getState` and `Application.setState`.
+- The functions for settings live in [`forms.ts`](#formsts). Others live next to the code that
+  loads the value, such as `network.ts` for a login token.
+- Save login tokens and passwords with `Application.setSecureState` instead.
+
 ### Errors
 
 - Errors always propagate to the app. This applies to every method Paperback calls and
-  everything those methods use, from `makeRequest` to the parsers.
+  everything those methods use, from the interceptor to the parsers.
 - Do not catch an error to return an empty result, log it, or replace it with a vaguer one.
 - Only catch an error to recover from it or to add information the user needs.
 - Error messages state what failed, such as `No title found on the details page`.
@@ -431,31 +650,34 @@ which items failed instead:
 Only for websites that show a Cloudflare challenge:
 
 - Add `SourceIntents.CLOUDFLARE_BYPASS_PROVIDING` to the capabilities.
-- `makeRequest` throws a `CloudflareError` when it receives a challenge. The app then asks
-  the user to solve it.
-- Implement `cloudflareBypassCompleted` in `main.ts`, and save the received cookies with a
-  `CookieStorageInterceptor` from `network.ts`.
-- The request passed to `CloudflareError` and all later requests must use the same user
-  agent, or the bypass won't last.
+- The interceptor throws a `CloudflareError` for a challenge, as shown in
+  [`network.ts`](#networkts). The app then asks the user to solve it.
+- Use the URL of the failed request, as other pages may not show a challenge. Only use another
+  page if that URL can't show it, such as some API URLs. The method is always `GET`.
+- The `CloudflareError` and all requests must use the same user agent, or the bypass won't last.
+- Save the received Cloudflare cookies with a `CookieStorageInterceptor`, which adds them to all
+  later requests. Register it in `initialise`, before the main interceptor. Only create one, as
+  they all share the same ID and storage.
+- Only save the Cloudflare cookies, unless the website needs others to work.
 
-## Generic Extension Requirements
+```ts
+// network.ts
+export const cookieStorageInterceptor = new CookieStorageInterceptor({ storage: "stateManager" });
 
-Generic extensions follow the [extension requirements](#extension-requirements) as well, with
-these additions:
-
-- The shared implementation lives in `src/generic` and follows the same
-  [file structure](#file-structure), with a `config.ts` instead of a `pbconfig.ts`.
-- `config.ts` contains the base config, `BASE_VERSION`, and a `customVersion` helper.
-  Extensions use `BASE_VERSION`, or `customVersion` to increase it for their own changes.
-  Never hardcode a version, so that bumping `BASE_VERSION` updates every extension.
-- The constructor of the generic class accepts at least a custom interceptor, rate limiter,
-  and parser. Each falls back to the shared one.
-- The shared extension, parser, interceptor, and forms are classes, so a website can extend them
-  and only override what differs. Other shared code may be a class for the same reason.
-- Website directories only contain what differs from the shared implementation. Do not add
-  checks for specific websites to `src/generic`.
-- A website that needs mostly custom code belongs in the
-  [general extensions repository][general-extensions-repository].
+// main.ts
+async cloudflareBypassCompleted(_request: Request, cookies: Cookie[]): Promise<void> {
+  for (const cookie of cookies) {
+    // Cloudflare's cookies, such as cf_clearance, _cfuvid and __cf_bm
+    if (
+      cookie.name.startsWith("cf") ||
+      cookie.name.startsWith("_cf") ||
+      cookie.name.startsWith("__cf")
+    ) {
+      cookieStorageInterceptor.setCookie(cookie);
+    }
+  }
+}
+```
 
 ## Documentation Contributions
 
@@ -484,6 +706,8 @@ Your insights are always appreciated and help shape the future of the project!
 [general-extensions-repository]: https://github.com/inkdex/general-extensions
 [tracker-extensions-repository]: https://github.com/inkdex/tracker-extensions
 [template-repository]: https://github.com/inkdex/template-extensions
+[reuse-specification]: https://reuse.software/spec/
+[reuse-tool]: https://reuse.software/
 [inkdex-organization]: https://github.com/inkdex
 [conventional-branch-spec]: https://conventional-branch.github.io
 [conventional-commit-spec]: https://www.conventionalcommits.org/en/v1.0.0
