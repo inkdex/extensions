@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-30T13:18:06.595Z",
+  "buildTime": "2026-12-31T11:04:29.055Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -1482,7 +1482,7 @@
       "id": "WeebCentral",
       "name": "WeebCentral",
       "description": "Extension that pulls content from weebcentral.com.",
-      "version": "1.0.0-alpha.25",
+      "version": "1.0.0-alpha.26",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
