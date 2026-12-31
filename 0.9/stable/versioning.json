@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-31T11:04:29.055Z",
+  "buildTime": "2026-12-31T13:49:46.543Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -126,6 +126,50 @@
           "name": "Lucifers Circle",
           "website": null,
           "github": null
+        }
+      ]
+    },
+    {
+      "id": "Batcave",
+      "name": "Batcave",
+      "description": "Extension that pulls content from batcave.biz.",
+      "version": "1.0.0",
+      "icon": "icon.png",
+      "language": "en",
+      "contentRating": "SAFE",
+      "badges": [
+        {
+          "label": "Aggregator",
+          "textColor": "#FFFFFF",
+          "backgroundColor": "#1d4ed8"
+        },
+        {
+          "label": "Comics",
+          "textColor": "#FFFFFF",
+          "backgroundColor": "#6d28d9"
+        },
+        {
+          "label": "Fast Release",
+          "textColor": "#FFFFFF",
+          "backgroundColor": "#15803d"
+        },
+        {
+          "label": "Best Images",
+          "textColor": "#FFFFFF",
+          "backgroundColor": "#15803d"
+        }
+      ],
+      "capabilities": [
+        4,
+        64,
+        1,
+        16
+      ],
+      "developers": [
+        {
+          "name": "Yome",
+          "website": null,
+          "github": "https://github.com/Guillaume-favier"
         }
       ]
     },
