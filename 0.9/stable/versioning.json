@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-31T14:04:40.788Z",
+  "buildTime": "2026-12-31T18:11:52.347Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -392,17 +392,11 @@
       "id": "LNori",
       "name": "LNori",
       "description": "Extension that pulls content from LNori.",
-      "version": "1.0.0-alpha.3",
+      "version": "1.0.0-alpha.4",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
-      "badges": [
-        {
-          "label": "Novel",
-          "textColor": "#ffffff",
-          "backgroundColor": "#3baf4b"
-        }
-      ],
+      "badges": [],
       "capabilities": [
         4,
         64,
